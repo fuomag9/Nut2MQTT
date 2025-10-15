@@ -294,14 +294,22 @@ class NUT2MQTT:
             if sensor_config.get('icon'):
                 discovery_payload["icon"] = sensor_config['icon']
 
-            # Special handling for specific sensors
-            if var_name == 'battery.charge':
+            # Add state_class for long-term statistics in Home Assistant
+            # All numeric sensors with units should have state_class = "measurement"
+            numeric_sensors = [
+                'battery.charge', 'battery.voltage', 'battery.runtime', 'battery.low',
+                'input.voltage', 'input.frequency', 'input.voltage.nominal',
+                'input.transfer.high', 'input.transfer.low',
+                'output.voltage', 'output.current', 'output.power', 'output.power.nominal',
+                'output.frequency', 'ups.load', 'ups.temperature'
+            ]
+
+            if var_name in numeric_sensors:
                 discovery_payload["state_class"] = "measurement"
-            elif var_name in ['battery.runtime', 'output.power', 'input.voltage', 'output.voltage']:
-                discovery_payload["state_class"] = "measurement"
-            elif var_name == 'ups.status':
-                # Binary status mapping
-                discovery_payload["icon"] = "mdi:power-plug"
+
+            # Total/cumulative sensors use "total_increasing" for energy/counters
+            elif var_name in ['ups.realpower.nominal']:
+                discovery_payload["state_class"] = "total_increasing"
 
             # Publish discovery message
             payload_json = json.dumps(discovery_payload)
