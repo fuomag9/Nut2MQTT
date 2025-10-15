@@ -1,0 +1,33 @@
+# NUT to MQTT Bridge Configuration
+
+# NUT Server settings
+nut:
+  host: "10.10.102.2"           # NUT server IP address
+  port: 3493                     # NUT server port (default: 3493)
+  ups_name: "10.10.102.2"        # UPS name (leave empty for auto-detect)
+  username: null                 # Optional: NUT username (null for no auth)
+  password: null                 # Optional: NUT password (null for no auth)
+  timeout: 5                     # Connection timeout in seconds
+
+# MQTT Broker settings
+mqtt:
+  host: "localhost"              # MQTT broker address
+  port: 1883                     # MQTT broker port (default: 1883)
+  username: null                 # Optional: MQTT username (null for no auth)
+  password: null                 # Optional: MQTT password (null for no auth)
+  client_id: "nut2mqtt"          # MQTT client ID
+  topic_prefix: "nut"            # Base topic prefix (e.g., "nut" creates "nut/ups_name/...")
+  qos: 0                         # MQTT QoS (0, 1, or 2)
+  retain: false                  # Retain MQTT messages
+  clean_session: true            # Clean session flag
+  keepalive: 60                  # Keepalive interval in seconds
+  format: "individual"           # "individual" = separate topics per variable, "json" = single JSON message
+
+# Home Assistant Integration
+homeassistant:
+  discovery: true                # Enable Home Assistant MQTT Discovery
+  discovery_prefix: "homeassistant"  # HA Discovery prefix (default: homeassistant)
+
+# General settings
+poll_interval: 1                # How often to poll NUT server (seconds)
+log_level: "INFO"              # Logging level: DEBUG, INFO, WARNING, ERROR, CRITICAL
