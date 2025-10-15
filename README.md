@@ -162,28 +162,54 @@ sudo systemctl start nut2mqtt
 sudo systemctl status nut2mqtt
 ```
 
-### Docker
+### Docker Compose (Recommended)
 
-Create `Dockerfile`:
+1. Make sure your `config.yaml` is in the project directory
 
-```dockerfile
-FROM python:3.9-slim
+2. Start the container:
 
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY nut2mqtt.py .
-COPY config.yaml .
-
-CMD ["python", "nut2mqtt.py", "config.yaml"]
+```bash
+docker-compose up -d
 ```
 
-Build and run:
+3. View logs:
+
+```bash
+docker-compose logs -f
+```
+
+4. Stop the container:
+
+```bash
+docker-compose down
+```
+
+The docker-compose.yaml uses host networking for easy access to your NUT server and MQTT broker. Adjust the timezone in the environment section if needed.
+
+### Docker (Manual)
+
+Build the image:
 
 ```bash
 docker build -t nut2mqtt .
-docker run -d --name nut2mqtt --restart unless-stopped nut2mqtt
+```
+
+Run the container:
+
+```bash
+docker run -d \
+  --name nut2mqtt \
+  --restart unless-stopped \
+  --network host \
+  -v $(pwd)/config.yaml:/config/config.yaml:ro \
+  -e TZ=Europe/Rome \
+  nut2mqtt
+```
+
+View logs:
+
+```bash
+docker logs -f nut2mqtt
 ```
 
 ## Troubleshooting

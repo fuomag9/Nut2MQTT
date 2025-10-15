@@ -1,0 +1,11 @@
+services:
+  nut2mqtt:
+    build: .
+    container_name: nut2mqtt
+    restart: unless-stopped
+
+    volumes:
+      - ./config.yaml:/config/config.yaml:ro
+
+    environment:
+      - TZ=Europe/Rome  # Set your timezone
